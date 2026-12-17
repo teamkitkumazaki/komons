@@ -1,0 +1,14 @@
+{% comment %}
+  The contents of the collection.liquid template can be found in /sections/collection-template.liquid
+{% endcomment %}
+
+{%- if collection.handle != "ajax" -%}
+<article id="itemGroupList" class="page-item-group-list">
+	{% section 'collection-template-cat' %}
+  {% include 'sns-links' %}
+</article>
+{%- else -%}
+<article id="itemAjax" class="page-item-ajax">
+  {% section 'collection-template-ajax' %}
+</article>
+{%- endif -%}

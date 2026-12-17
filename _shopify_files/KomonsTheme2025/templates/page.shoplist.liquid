@@ -1,0 +1,255 @@
+<article id="shopList" class="page-guide">
+  <section class="section-guide">
+    <div class="section_inner">
+      <div class="guide_flex_wrap">
+        <div class="guide_flex_ttl">
+          <div class="comp-section-ttl">
+            <hgroup>
+              <span class="ttl_en">Shop List</span>
+              <h1 class="ttl_ja">店舗一覧</h1>
+            </hgroup>
+            <div class="lead_txt">
+              <p>※お取扱い商品は、各店舗によって異なりますので、販売商品に関しましてはお手数ですが、各店舗までお問合せください。</p>
+            </div>
+          </div>
+          <div id="categoryList" class="category_list comp-category-button">
+            <button jump="#areaTokyo"><span>東京都</span></button>
+            <button jump="#areaNorth"><span>北海道</span></button>
+            <button jump="#areaTohoku"><span>東北</span></button>
+            <button jump="#areaKanto"><span>関東</span></button>
+            <button jump="#areaHokuriku"><span>北陸</span></button>
+            <button jump="#areaChubu"><span>中部</span></button>
+            <button jump="#areaKansai"><span>関西</span></button>
+            <button jump="#areaKyusyu"><span>九州</span></button>
+            <button jump="#areaOthers"><span>OTHERS</span></button>
+            <button jump="#areaOverseas"><span>OVERSEAS</span></button>
+          </div>
+        </div><!-- guide_ttl -->
+        <div class="guide_contents">
+          <div class="comp-stock-list">
+
+        {% comment %}
+          店舗データはネイティブのメタオブジェクト(shop_list_entry / shop_list_region)から取得します。
+          このページのメタフィールド custom.shop_list_regions に、表示順で地域(shop_list_region)が
+          参照として並んでおり、各地域は entries フィールドで shop_list_entry のリストを参照しています。
+          以前利用していた Bonify Custom Fields (page.metafields["custom_fields"]["store_info"]) は
+          参照していません。
+        {% endcomment %}
+
+        {% assign shoplist_regions = page.metafields.custom.shop_list_regions.value %}
+        {% assign region_tokyo = nil %}
+        {% assign region_hokkaido = nil %}
+        {% assign region_tohoku = nil %}
+        {% assign region_kanto = nil %}
+        {% assign region_hokuriku = nil %}
+        {% assign region_chubu = nil %}
+        {% assign region_kansai = nil %}
+        {% assign region_kyushu = nil %}
+        {% assign region_others = nil %}
+        {% assign region_overseas = nil %}
+
+        {% for region in shoplist_regions %}
+          {% case region.title.value %}
+            {% when '東京都' %}
+              {% assign region_tokyo = region %}
+            {% when '北海道' %}
+              {% assign region_hokkaido = region %}
+            {% when '東北' %}
+              {% assign region_tohoku = region %}
+            {% when '関東' %}
+              {% assign region_kanto = region %}
+            {% when '北陸' %}
+              {% assign region_hokuriku = region %}
+            {% when '中部' %}
+              {% assign region_chubu = region %}
+            {% when '関西' %}
+              {% assign region_kansai = region %}
+            {% when '九州' %}
+              {% assign region_kyushu = region %}
+            {% when 'OTHERS' %}
+              {% assign region_others = region %}
+            {% when 'OVERSEAS' %}
+              {% assign region_overseas = region %}
+          {% endcase %}
+        {% endfor %}
+
+        <div id="areaTokyo" class="store_list_wrap">
+          <h3 class="area_ttl">東京都</h3>
+          {% for entry in region_tokyo.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaNorth" class="store_list_wrap">
+          <h3 class="area_ttl">北海道</h3>
+          {% for entry in region_hokkaido.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaTohoku" class="store_list_wrap">
+          <h3 class="area_ttl">東北</h3>
+          {% for entry in region_tohoku.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaKanto" class="store_list_wrap">
+          <h3 class="area_ttl">関東</h3>
+          {% for entry in region_kanto.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaHokuriku" class="store_list_wrap">
+          <h3 class="area_ttl">北陸</h3>
+          {% for entry in region_hokuriku.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaChubu" class="store_list_wrap">
+          <h3 class="area_ttl">中部</h3>
+          {% for entry in region_chubu.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaKansai" class="store_list_wrap">
+          <h3 class="area_ttl">関西</h3>
+          {% for entry in region_kansai.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaKyusyu" class="store_list_wrap">
+          <h3 class="area_ttl">九州</h3>
+          {% for entry in region_kyushu.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaOthers" class="store_list_wrap">
+          <h3 class="area_ttl">OTHERS</h3>
+          {% for entry in region_others.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              {% if entry.postal_code.value != blank or entry.address.value != blank %}
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% endif %}
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+        <div id="areaOverseas" class="store_list_wrap">
+          <h3 class="area_ttl">OVERSEAS</h3>
+          {% for entry in region_overseas.entries.value %}
+          <div class="store_item">
+            {% if entry.url.value != blank %}
+            <a target="_blank" href="{{ entry.url.value }}" class="shop_info">
+            {% else %}
+            <a class="shop_info no_link" href="javascript:void(0);">
+            {% endif %}
+              <span class="shop_name">{{ entry.name.value }}</span>
+              {% if entry.postal_code.value != blank or entry.address.value != blank %}
+              <span class="address">{{ entry.postal_code.value }}<span>{{ entry.address.value }}</span></span>
+              {% endif %}
+              {% if entry.note.value != blank %}<p class="detail_txt">{{ entry.note.value }}</p>{% endif %}
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+        <!-- store_list_wrap -->
+      </div>
+        </div>
+      </div><!-- guide_flex_wrap -->
+    </div><!-- section_inner -->
+  </section>
+</article>

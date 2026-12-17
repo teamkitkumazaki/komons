@@ -1,0 +1,18 @@
+{%- if product.type != "gift" -%}
+  {%- assign buttonID = 'fixedCartButton' -%}
+{% else %}
+  {%- assign buttonID = 'fixedPopButton' -%}
+{%- endif -%}
+
+<div id="fixedCartWrap" class="comp-fixed-cart-wrap">
+  <div class="cart_inner">
+    <button id="{{ buttonID }}" class="fixed_cart_button">
+      <span class="icon">
+        <svg viewBox="0 0 22 20.98">
+          <use class="cls-1" xlink:href="#cartIcon"></use>
+        </svg>
+      </span>
+      <span class="txt">カートに入れる</span>
+    </button>
+  </div>
+</div>

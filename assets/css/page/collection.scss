@@ -1,0 +1,162 @@
+.page-collection{
+	.section-pickup-gift{
+		padding: 60px 0 40px;
+		border-bottom: 1px solid #d8d8d8;
+	}
+	.section-product-list{
+		padding: 60px 0 40px;
+		.collection_flex{
+			.collection_category{
+				margin-bottom: 30px;
+				.collection_ttl{
+					font-size: 2.0rem;
+					@include grotesk;
+					margin-bottom: 15px;
+				}
+				.collection_ttl_jp{
+					font-size: 1.4rem;
+					margin-bottom: 25px;
+				}
+				.search_wrap{
+					.key_input{
+						@include flexSet;
+						justify-content: space-between;
+						align-items: flex-end;
+						position: relative;
+						input[type="text"]{
+							width: calc(100% - 75px);
+							border: none;
+							height: 35px;
+							line-height: 35px;
+							font-size: 16px;
+							font-family: inherit;
+							box-sizing: border-box;
+							border-bottom: 1px solid #979797;
+							border-radius: 0px;
+							&:focus{
+								outline: none;
+							}
+						}
+						.search_submit{
+							width: 60px;
+							font-size: 1.4rem;
+							padding: 7px 0;
+							color: #fff;
+							text-align: center;
+							background: $basicGreen;
+							font-family: inherit;
+							border: none;
+							box-shadow: none;
+							cursor: pointer;
+							position: absolute;
+							right: 0;
+							bottom: 0;
+						}
+					}
+				}
+			}
+		}
+	}
+	.section-gift-service{
+		padding: 60px 0;
+		border-top: 1px solid #d8d8d8;
+		.comp-admin-title{
+			margin-bottom: 40px;
+		}
+	}
+	.section-gift-faq{
+		padding: 60px 0;
+		border-top: 1px solid #d8d8d8;
+		.comp-admin-title{
+			margin-bottom: 40px;
+		}
+	}
+	.section-links-product{
+		margin-bottom: 80px;
+	}
+	.section-links-contents{
+		margin-bottom: 80px;
+	}
+}
+
+@media screen and (min-width: 980px){
+	.page-collection{
+		.section-pickup-gift{
+			padding: 120px 0 80px;
+			border-bottom: 1px solid #d8d8d8;
+		}
+		.section-product-list{
+			padding: 120px 0 160px;
+			.collection_flex{
+				@include flexSet;
+				align-items: flex-start;
+				justify-content: space-between;
+				.collection_category{
+					width: 24%;
+					margin-right: 5%;
+					margin-bottom: 0px;
+					position: sticky;
+					top: 120px;
+					left:0;
+					.collection_ttl{
+						font-size: 2.8rem;
+						margin-bottom: 15px;
+					}
+					.collection_ttl_jp{
+						font-size: 1.6rem;
+						margin-bottom: 35px;
+					}
+					.search_wrap{
+						width: 100%;
+						.key_input{
+							@include flexSet;
+							justify-content: space-between;
+							align-items: flex-end;
+							input[type="text"]{
+								width: calc(100% - 80px);
+								font-size: 16px;
+							}
+							.search_submit{
+								width: 60px;
+							}
+						}
+					}
+				}
+				.collection_list{
+					width: 68%;
+				}
+			}
+		}
+		.section-gift-service{
+			padding: 120px 0;
+			border-top: 1px solid #d8d8d8;
+			.comp-admin-title{
+				margin-bottom: 80px;
+			}
+			.comp-gift-service-list{
+				max-width: 100%;
+				margin: 0 auto;
+			}
+			.comp-box-button .button{
+				padding: 20px 40px;
+			}
+		}
+		.section-gift-faq{
+			padding: 120px 0 120px;
+			border-top: 1px solid #d8d8d8;
+			.comp-admin-title{
+				margin-bottom: 80px;
+			}
+			.comp-faq-contents{
+				max-width: 80%;
+				margin: 0 auto;
+			}
+		}
+		.section-links-product{
+			margin-bottom: 160px;
+		}
+		.section-links-contents{
+			margin-bottom: 160px;
+		}
+	}
+}

@@ -1,0 +1,256 @@
+<article id="faq" class="page-guide">
+  <section class="section-guide">
+    <div class="section_inner">
+      <div class="guide_flex_wrap">
+        <div class="guide_flex_ttl">
+          <div class="comp-section-ttl">
+            <hgroup>
+              <span class="ttl_en">FAQ</span>
+              <h1 class="ttl_ja">よくある質問</h1>
+            </hgroup>
+          </div>
+          <div class="search_wrap">
+            <div class="key_input">
+              <input id="faqSearch" type="text" name="faqkeyword" placeholder="キーワードを入れて検索">
+              <button class="search_submit">検索</button>
+            </div>
+          </div>
+          <div id="categoryList" class="category_list comp-category-button faq">
+            <button jump="#faq01"><span>商品について</span></button>
+            <button jump="#faq02"><span>購入方法</span></button>
+            <button jump="#faq03"><span>ギフト対応</span></button>
+            <button jump="#faq10"><span>定期購入</span></button>
+            <button jump="#faq04"><span>配送<span class="sp_none">について</span></span></button>
+            <button jump="#faq05"><span>キャンセル・返品</span></button>
+            <button jump="#faq06"><span>法人<span class="sp_none">でのご</span>購入</span></button>
+            <button jump="#faq07"><span>流通業者のお客様</span></button>
+            <button jump="#faq08"><span>お問い合わせ先</span></button>
+          </div>
+        </div><!-- guide_ttl -->
+        <div class="guide_contents">
+          <div id="faqFlex" class="faq_wrap">
+        <div id="faq01" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Product</span>
+            <h2 class="ttl_ja">商品について</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents"] != blank %}
+          <div class="item_wrap">
+            <div class="toggle_menu">
+              {% for item in page.metafields["custom_fields"]["faq_contents"] %}
+              {% if item["answer"] == blank %}
+              <h3 class="ttl_h3">{{ item["question"] }}</h3>
+              {% else %}
+              <div class="toggle_item">
+                <button class="toggle_button">{{ item["question"] }}</button>
+                <div class="toggle_contents">
+                  <div class="contents_inner">{{ item["answer"] }}</div>
+                </div><!-- toggle_contents -->
+              </div><!-- toggle_item -->
+              {% endif %}
+              {% endfor %}
+            </div><!-- toggle_menu -->
+          </div><!-- item_wrap -->
+          {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq02" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Purchase</span>
+            <h2 class="ttl_ja">ご購入に際して</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents2"] != blank %}
+          <div class="item_wrap">
+            <div class="toggle_menu">
+              {% for item in page.metafields["custom_fields"]["faq_contents2"] %}
+              {% if item["answer"] == blank %}
+              <h3 class="ttl_h3">{{ item["question"] }}</h3>
+              {% else %}
+              <div class="toggle_item">
+                <button class="toggle_button">{{ item["question"] }}</button>
+                <div class="toggle_contents">
+                  <div class="contents_inner">{{ item["answer"] }}</div>
+                </div><!-- toggle_contents -->
+              </div><!-- toggle_item -->
+              {% endif %}
+              {% endfor %}
+            </div><!-- toggle_menu -->
+          </div><!-- item_wrap -->
+          {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq03" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Gift</span>
+            <h2 class="ttl_ja">ギフト対応について</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents3"] != blank %}
+          <div class="item_wrap">
+            <div class="toggle_menu">
+              {% for item in page.metafields["custom_fields"]["faq_contents3"] %}
+              {% if item["answer"] == blank %}
+              <h3 class="ttl_h3">{{ item["question"] }}</h3>
+              {% else %}
+              <div class="toggle_item">
+                <button class="toggle_button">{{ item["question"] }}</button>
+                <div class="toggle_contents">
+                  <div class="contents_inner">{{ item["answer"] }}</div>
+                </div><!-- toggle_contents -->
+              </div><!-- toggle_item -->
+              {% endif %}
+              {% endfor %}
+            </div><!-- toggle_menu -->
+          </div><!-- item_wrap -->
+          {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq10" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Subscription</span>
+            <h2 class="ttl_ja">定期購入について</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents4"] != blank %}
+          <div class="item_wrap">
+          <div class="toggle_menu">
+          {% for item in page.metafields["custom_fields"]["faq_contents4"] %}
+          {% if item["answer"] == blank %}
+          <h3 class="ttl_h3">{{ item["question"] }}</h3>
+          {% else %}
+          <div class="toggle_item">
+            <button class="toggle_button">{{ item["question"] }}</button>
+            <div class="toggle_contents">
+              <div class="contents_inner">{{ item["answer"] }}</div>
+            </div><!-- toggle_contents -->
+          </div><!-- toggle_item -->
+          {% endif %}
+          {% endfor %}
+          </div>
+        </div><!-- item_wrap -->
+        {% endif %}
+        </div><!-- comp-faq-contents -->
+
+        <div id="faq04" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Delivery</span>
+            <h2 class="ttl_ja">配送について</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents5"] != blank %}
+          <div class="item_wrap">
+          <div class="toggle_menu">
+          {% for item in page.metafields["custom_fields"]["faq_contents5"] %}
+          {% if item["answer"] == blank %}
+          <h3 class="ttl_h3">{{ item["question"] }}</h3>
+          {% else %}
+          <div class="toggle_item">
+            <button class="toggle_button">{{ item["question"] }}</button>
+            <div class="toggle_contents">
+              <div class="contents_inner">{{ item["answer"] }}</div>
+            </div><!-- toggle_contents -->
+          </div><!-- toggle_item -->
+          {% endif %}
+          {% endfor %}
+          </div>
+        </div><!-- item_wrap -->
+        {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq05" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Cancel Policy</span>
+            <h2 class="ttl_ja">キャンセル・変更・返品</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents6"] != blank %}
+          <div class="item_wrap">
+          <div class="toggle_menu">
+          {% for item in page.metafields["custom_fields"]["faq_contents6"] %}
+          {% if item["answer"] == blank %}
+          <h3 class="ttl_h3">{{ item["question"] }}</h3>
+          {% else %}
+          <div class="toggle_item">
+            <button class="toggle_button">{{ item["question"] }}</button>
+            <div class="toggle_contents">
+              <div class="contents_inner">{{ item["answer"] }}</div>
+            </div><!-- toggle_contents -->
+          </div><!-- toggle_item -->
+          {% endif %}
+          {% endfor %}
+          </div>
+        </div><!-- item_wrap -->
+        {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq06" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">For Business</span>
+            <h2 class="ttl_ja">法人でご購入のお客様</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents7"] != blank %}
+          <div class="item_wrap">
+          <div class="toggle_menu">
+          {% for item in page.metafields["custom_fields"]["faq_contents7"] %}
+          {% if item["answer"] == blank %}
+          <h3 class="ttl_h3">{{ item["question"] }}</h3>
+          {% else %}
+          <div class="toggle_item">
+            <button class="toggle_button">{{ item["question"] }}</button>
+            <div class="toggle_contents">
+              <div class="contents_inner">{{ item["answer"] }}</div>
+            </div><!-- toggle_contents -->
+          </div><!-- toggle_item -->
+          {% endif %}
+          {% endfor %}
+          </div>
+          </div><!-- item_wrap -->
+          {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq07" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">For Wholesaler</span>
+            <h2 class="ttl_ja">流通業者（卸・小売等）のお客様</h2>
+          </hgroup>
+          {% if page.metafields["custom_fields"]["faq_contents8"] != blank %}
+          <div class="item_wrap">
+          <div class="toggle_menu">
+          {% for item in page.metafields["custom_fields"]["faq_contents8"] %}
+          {% if item["answer"] == blank %}
+          <h3 class="ttl_h3">{{ item["question"] }}</h3>
+          {% else %}
+          <div class="toggle_item">
+            <button class="toggle_button">{{ item["question"] }}</button>
+            <div class="toggle_contents">
+              <div class="contents_inner">{{ item["answer"] }}</div>
+            </div><!-- toggle_contents -->
+          </div><!-- toggle_item -->
+          {% endif %}
+          {% endfor %}
+          </div>
+          </div><!-- item_wrap -->
+          {% endif %}
+        </div><!-- comp-faq-contents -->
+        <div id="faq08" class="comp-faq-contents">
+          <hgroup class="faq_ttl">
+            <span class="ttl_en">Contact</span>
+            <h2 class="ttl_ja">お問い合わせ</h2>
+          </hgroup>
+          <div class="item_wrap">
+            <div class="toggle_menu">
+              <div class="toggle_item">
+                <button class="toggle_button">問い合わせ方法</button>
+                <div class="toggle_contents">
+                  <div class="contents_inner">
+                    <p>本ウェブサイトのお問い合わせフォームよりお願いいたします。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="toggle_item">
+                <button class="toggle_button">問い合わせの営業時間</button>
+                <div class="toggle_contents">
+                  <div class="contents_inner">
+                    <p><span>土日祝日を除く平日（月曜から金曜）の10時～17時にご対応させて頂いております。</span><span>営業時間外にいただいたお問合せは順次お返事を差し上げております。</span></p>
+                  </div>
+                </div>
+              </div>
+            </div><!-- toggle_menu -->
+          </div><!-- item_wrap -->
+        </div><!-- comp-faq-contents -->
+      </div>
+        </div>
+      </div><!-- guide_flex_wrap -->
+    </div><!-- section_inner -->
+  </section>
+</article>

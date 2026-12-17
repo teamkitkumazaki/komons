@@ -1,0 +1,93 @@
+{% comment %} 1. 初期変数の定義 {% endcomment %}
+{%- assign free_shipping_threshold = 5500 -%}
+{%- assign cart_total = cart.original_total_price | money_without_currency -%}
+{%- assign cart_total = cart_total | remove: "," -%}
+{% assign cart_total = cart_total | plus: 0  %}
+{%- assign shortfall = free_shipping_threshold | minus: cart_total -%}
+
+{%- assign has_gift = false -%}
+{%- assign gift_product = blank -%}
+{%- assign target_collection = blank -%}
+
+{% comment %} 2. カート内の情報を一度のループで取得 {% endcomment %}
+{%- for item in cart.items -%}
+  {% comment %} ギフト判定（商品タイプやタグ、ハンドルなどで判定） {% endcomment %}
+  {%- if item.product.type contains 'gift' -%}
+    {%- assign has_gift = true -%}
+    {%- assign gift_product = item.product -%}
+  {%- endif -%}
+
+  {% comment %} ギフトがない場合のレコメンド用に、カート内商品のコレクションを取得しておく {% endcomment %}
+  {%- if target_collection == blank and item.product.collections.size > 0 -%}
+    {%- assign target_collection = item.product.collections.first -%}
+  {%- endif -%}
+{%- endfor -%}
+
+
+{% comment %} 3. 条件分岐によるUIの出し分け {% endcomment %}
+<div class="recommend_wrapper">
+
+  {%- if cart_total < free_shipping_threshold -%}
+    {% comment %} ■ パターンA：送料無料ライン未満の場合 {% endcomment %}
+
+    <div class="comp-detail-title">
+      <hgroup>
+        <span class="title_en">Recommended Items</span>
+        <h2 class="title_ja">合わせて買うと送料無料</h2>
+      </hgroup>
+    </div>
+
+    <div class="recommend-list">
+      {%- assign count = 0 -%}
+      {%- for product in collections['upsell'].products -%}
+        {%- if count >= 6 -%}{% break %}{%- endif -%}
+        {% comment %} 差額以上の価格帯 ＆ カートに入っていないか判定 {% endcomment %}
+        {%- assign in_cart = false -%}
+        {%- for item in cart.items -%}
+          {%- if item.product.id == product.id -%}{%- assign in_cart = true -%}{%- endif -%}
+        {%- endfor -%}
+
+        {%- if in_cart == false and product.price >= shortfall and product.type != 'Gift' -%}
+          {% render 'product-card', product: product %}
+          {%- assign count = count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  {%- else -%}
+    {% comment %} ■ パターンB：送料無料ライン達成済み {% endcomment %}
+
+    {%- if has_gift -%}
+      {% comment %} パターンB-1：ギフトが含まれる場合 {% endcomment %}
+      <h2 class="recommend-title">ご家庭用にも是非Komonsの香りをご体験ください</h2>
+      <div class="recommend-list">
+        {%- if gift_product.metafields.custom.included_single_items.value -%}
+          {%- for product in gift_product.metafields.custom.included_single_items.value -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+    {%- else -%}
+      {% comment %} パターンB-2：ギフトが含まれない場合 {% endcomment %}
+      <h2 class="recommend-title">キッチン周りにこちらもおすすめです</h2>
+      <div class="recommend-list">
+        {%- assign count = 0 -%}
+        {%- for product in target_collection.products -%}
+          {%- if count >= 3 -%}{% break %}{%- endif -%}
+
+          {%- assign in_cart = false -%}
+          {%- for item in cart.items -%}
+            {%- if item.product.id == product.id -%}{%- assign in_cart = true -%}{%- endif -%}
+          {%- endfor -%}
+
+          {%- if in_cart == false and product.type != 'Gift' -%}
+            {% render 'product-card', product: product %}
+            {%- assign count = count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  {%- endif -%}
+</div>
