@@ -66,6 +66,7 @@
   {%- if page_description -%}
     <meta name="description" content="{{ page_description | escape }}">
   {%- endif -%}
+	{% render 'structured-data' %}
   {% include 'social-meta-tags' %}
 	<meta name="robots" content="index">
   <meta name="robots" content="follow">
@@ -96,8 +97,7 @@
 	<div id="loading">
 	  <div class="load_inner">
 	    <div class="main_txt">
-	      <div class="main_img"><img width="145" height="32" src="https://res.cloudinary.com/dbwqcy0op/image/upload/f_auto,q_auto/v1583750620/common/h_logo_nwjm8r.png"></div>
-	      <h1 class="main_ttl">毎日の家事を、心地よい時間に。</h1>
+	      <h1 class="main_img"><img width="145" height="32" src="https://res.cloudinary.com/dbwqcy0op/image/upload/f_auto,q_auto/v1583750620/common/h_logo_nwjm8r.png" alt="Komons(コモンズ)"></h1>
 	      <p id="loadingBar"><span></span></p>
 	    </div>
 	  </div>

@@ -33,9 +33,20 @@
                   <option id="label{{index}}" value="{{ variant.id }}" cPrice="{{ variant.compare_at_price | money }}" {% if variant == product.selected_or_first_available_variant %} selected="selected" {% endif %}> {{ variant.title }}</option>
                   {% endfor %}
                 </select>
-                <div id="cartInButton" class="cartin">
+
+                {%- if product.type != "gift" -%}
+                  {%- assign buttonID = 'cartInButton' -%}
+                  {%- assign buttonType = 'submit' -%}
+                  {%- assign buttonTxt = 'カートに入れる' -%}
+                {% else %}
+                  {%- assign buttonID = 'optionPopButton' -%}
+                  {%- assign buttonType = 'button' -%}
+                  {%- assign buttonTxt = 'オプションを選択して購入' -%}
+                {%- endif -%}
+
+                <div class="cartin">
                   <div class="purchaseButton">
-                    <button type="submit" style="display: block;">
+                    <button id="{{ buttonID }}" type="{{ buttonType }}" style="display: block;">
                       <span class="icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 20.98">
                           <path class="cls-1"
@@ -43,7 +54,7 @@
                           </path>
                         </svg>
                       </span>
-                      <span class="txt">カートに入れる</span>
+                      <span class="txt">{{ buttonTxt }}</span>
                     </button>
                   </div>
                 </div>

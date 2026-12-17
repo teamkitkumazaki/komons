@@ -73,6 +73,9 @@
             }
           }
         }
+        .recommend_wrapper{
+          margin-top: 60px;
+        }
       }
     }
   }
@@ -90,6 +93,16 @@
           .anker_wrap{
             margin-top: 25px;
             margin-bottom: 60px;
+          }
+          .recommend_wrapper{
+            margin-top: 80px;
+            .comp-product-list{
+              .list_item{
+                &:nth-of-type(n+4){
+                  display: none;
+                }
+              }
+            }
           }
         }
       }

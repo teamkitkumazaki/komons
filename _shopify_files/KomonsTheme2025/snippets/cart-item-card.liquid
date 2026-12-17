@@ -63,11 +63,14 @@
 </div><!-- cart_item -->
 {%- else -%}
 <div class="cart_item" style="order: 1;">
-  <div class="txt_wrap" style="width: 100%;">
+  <div class="img_wrap">
+    <a href="javascript:void(0);">{{ item.image.src | image_url: width: 300 | image_tag }}</a>
+  </div>
+  <div class="txt_wrap">
     <div class="txt_inner">
       <div class="item_info">
         <a class="links" href="javascript:void(0);">
-          <span class="name"><span class="name">お渡し用手提げ紙袋</span></span><span class="options genre  hide" optionname="">ギフトオプション</span>
+          <span class="name"><span class="name">お渡し用手提げ紙袋</span></span><span class="options genre" optionname="">オプション</span>
         </a>
         <span class="price" cpprice="">110円(税込)</span></div>
         <div class="controll_wrap"><div class="order_lot">
@@ -77,7 +80,9 @@
         </div>
         <a class="cancel_button" href="/cart/change?line={{ forloop.index }}&amp;quantity=0" class="text-link text-link--accent" aria-label="{{ 'cart.label.remove' | t: product: item.title }}" data-cart-remove data-role="product-remove">削除</a>
       </div>
-    </div><!-- txt_inner --><div class="amount_price">¥110</div>
+    </div><!-- txt_inner -->
+    {%- assign totalPrice = item.price | times : item.quantity -%}
+    <div class="amount_price">¥{{ totalPrice | money_without_currency }}</div>
   </div><!-- txt_wrap -->
 </div>
 {%- endunless -%}

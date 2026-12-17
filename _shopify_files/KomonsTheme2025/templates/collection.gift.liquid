@@ -8,7 +8,28 @@
       <img class="pc_img" src="{{ 'gift_main_pc.jpg' | asset_url }}">
     </div>
   </section>
-  <section id="headerRolled" class="section-product-list">
+  {% include 'campaign-banner' %}
+  <section id="headerRolled" class="section-pickup-gift">
+    <div class="section_inner">
+      <div class="product_wrapper">
+        <div class="comp-product-list">
+          <div class="list_ttl_flex">
+            <h2 class="list_ttl">Best Seller</h2>
+          </div><!-- list_ttl_flex -->
+          <div class="list_contents_flex">
+          {% for collection in collections %}
+            {%- if collection.handle == 'p-gift' -%}
+              {% for product in collection.products %}
+                {%- include 'gift-item-card' -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          </div><!-- list_contents_flex -->
+        </div><!-- comp-product-list -->
+      </div><!-- product_wrapper -->
+    </div><!-- section_inner -->
+  </section>
+  <section class="section-product-list">
     <div class="section_inner">
       <div class="collection_flex">
         <div class="collection_category">
@@ -87,33 +108,100 @@
                 </button>
               </div>
             </div><!-- collection_filter -->
-            <div class="comp-box-button">
-              <button id="giftServiceButton" class="button">
-                <span class="txt">ギフトサービスについて</span>
-                <span class="arrow">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6.46 10.07">
-                    <polygon class="cls-1" points="0 8.66 1.41 10.07 6.46 5.03 1.41 0 0 1.41 3.62 5.04 0 8.66"></polygon>
-                  </svg>
-                </span>
-              </button>
-            </div>
           </div><!-- comp-collection-category -->
         </div>
         <div id="collectionList" class="collection_list">
-          <div id="giftLost" class="comp-product-list">
+          <div id="giftList" class="comp-product-list">
             <div id="giftProductList" class="list_contents_flex column3">
             {% for product in collection.products %}
               {%- include 'gift-item-card' -%}
             {% endfor %}
             </div>
           </div><!-- comp-product-list -->
-          <div id="giftService" class="gift_service" style="display: none;">
-            {% include 'gift-wrapping' %}
-          </div>
         </div>
       </div><!-- collection_flex -->
     </div><!-- section_inner -->
   </section>
+  <section class="section-gift-service">
+    <div class="section_inner">
+      <div class="comp-admin-title">
+        <hgroup>
+          <h1 class="page_ttl">ギフトサービス</h1>
+          <span class="page_subttl">Gift Service</span>
+        </hgroup>
+      </div>
+      <div class="comp-gift-service-list">
+        <div class="service_item">
+          <div class="img_wrap">
+            <img loading="lazy" src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/service01.jpg?v=1642389092">
+          </div>
+          <div class="title_wrap">
+            <h3 class="service_name">ラッピング/ギフトボックス</h3>
+            <p class="service_desc">ギフト一覧ページに並ぶすべてのセットはオリジナルのギフトBOXにお入れしてお届けいたします。<span>※包装紙やリボン掛けの対応は行っておりませんので、あらかじめご了承ください。</span></p>
+          </div>
+        </div>
+        <div class="service_item">
+          <div class="img_wrap">
+            <img loading="lazy" src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/noshi_new.jpg?v=1689779450">
+          </div>
+          <div class="title_wrap">
+            <h3 class="service_name">熨斗/水引</h3>
+            <p class="service_desc">ギフトセット商品については、+220円(税込)にて熨斗対応が可能です。水引きの種類はどのシーンのお祝い事にもお使いいただける「紅白梅結び」となります。<span>※表書きをご希望の場合はご注文画面の備考欄にご入力お願い致します。<br>※特にご指定がない場合、無地熨斗となります。</span></p>
+          </div>
+        </div>
+        <div class="service_item">
+          <div class="img_wrap">
+            <img loading="lazy" src="https://komons-japan.com/cdn/shop/t/9/assets/message.jpg?v=54838405373600028761764300527">
+          </div>
+          <div class="title_wrap">
+            <h3 class="service_name">メッセージカード</h3>
+            <p class="service_desc">ご希望の客様には、1枚110円(税込)にてメッセージカードをお付けしております。カード裏面にメッセージの印刷も承ります。詳しくはご購入手続き画面をご確認ください。<span>※印字を承ったメッセージカードは、ギフトボックス内に同封してお届けさせていただきます。</span></p>
+          </div>
+        </div>
+        <div class="service_item">
+          <div class="img_wrap">
+            <img loading="lazy" src="https://komons-japan.com/cdn/shop/t/9/assets/fukuro.jpg?v=124056148379586452761764300527">
+          </div>
+          <div class="title_wrap">
+            <h3 class="service_name">お渡し用手提げビニール袋</h3>
+            <p class="service_desc">ギフトセット商品ではない単品商品についても、ご希望であれば無料にて1本でのお渡し用に透明手提げ袋とリーフレットを同梱してお届けすることが可能です。ご希望の場合は、購入手続き画面の備考欄にその旨ご記載ください。<span>※なお、ミニギフト商品については備考欄に記載頂かなくても手提げ袋をセットでお付けしています。</span></p>
+          </div>
+        </div>
+        <div class="service_item">
+          <div class="img_wrap">
+            <img loading="lazy" src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/tesage_img.jpg?v=1771305148">
+          </div>
+          <div class="title_wrap">
+            <h3 class="service_name">お渡し用手提げ紙袋</h3>
+            <p class="service_desc">1枚110円(税込)の手提げ紙袋(ショッパー)を販売しております。ギフトのお渡しの際にぜひご使用ください。<span>※手提げ紙袋はショッピングカート画面より注文頂けます。</span></p>
+          </div>
+        </div>
+        <div class="service_item"></div>
+        <div class="comp-box-button">
+          <a class="button pjax" href="/pages/gift-service">
+            <span class="txt">ギフトサービスを詳しく見る</span>
+            <span class="arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6.46 10.07">
+                <polygon class="cls-1" points="0 8.66 1.41 10.07 6.46 5.03 1.41 0 0 1.41 3.62 5.04 0 8.66"></polygon>
+              </svg>
+            </span>
+          </a>
+        </div><!-- comp-box-button -->
+      </div><!-- comp-gift-service-list -->
+    </div><!-- section_inner -->
+  </section>
+  <section class="section-gift-faq">
+    <div class="section_inner">
+      <div class="comp-admin-title">
+        <hgroup>
+          <h1 class="page_ttl">ギフトに関するFAQ</h1>
+          <span class="page_subttl">Gift FAQ</span>
+        </hgroup>
+      </div><!-- comp-admin-title -->
+      {% include 'gift-faq' %}
+    </div><!-- section_inner -->
+  </section>
+
   <section class="section-sns-wrap">
     <div class="comp-section-img">
       <div class="img_wrap">

@@ -52,8 +52,9 @@
   .cartin_button{
     position: relative;
     cursor: pointer;
-    button{
+    a,button{
       @include flexSet;
+      display: flex !important;
       align-items: center;
       justify-content: center;
       padding: 10px 0;
@@ -124,7 +125,7 @@
       }
     }
     .cartin_button{
-      button{
+      a,button{
         padding: 12px 0;
         font-size: 1.5rem;
         letter-spacing: 0.3px;

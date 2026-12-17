@@ -4,7 +4,7 @@
 {% assign dayTime = dayTime | plus: 0 %}
 {% assign displayIndex = 0 | plus: 0 %}
 {% assign dateWeekToday = "today" | date: '%s' | plus: plusSeconds | date: "%w" | plus: 0  %}
-{% assign holidayArray = "2025-11-04,2025-11-23,2025-12-30,2025-12-31,2026-01-01,2026-01-02,2026-01-03,2026-01-04,2026-01-12,2026-02-11,2026-02-23,2026-03-20,2026-01-01,2026-04-29,2026-05-03,2026-05-04,2026-05-05,2026-05-06,2026-07-20,2026-08-11,2026-09-21,2026-09-22,2026-09-23,2026-10-12,2026-11-03,2026-11-23" %}
+{% assign holidayArray = "2026-07-20,2026-08-11,2026-09-21,2026-09-22,2026-09-23,2026-10-12,2026-11-03,2026-11-23" %}
 {% if dayTime < 10 %}
   <script>console.log('10時以前')</script>
   {% comment %} 10時までの注文 {% endcomment %}
@@ -14,16 +14,17 @@
     {% assign bufferDate = 2 | plus: 0 %}
     {% assign reloadTime = 10 | plus: 0 %}
   {%- elsif dateWeekToday == 6  -%}
-    <script>console.log('土曜日')</script>
-    {% assign deriveryBufferDate = 2 | plus: 0 %}
-    {% assign bufferDate = 3 | plus: 0 %}
+    <script>console.log('土曜日(平日扱い)')</script>
+    {% comment %} 土曜も発送開始のため平日10時までと同じ扱い {% endcomment %}
+    {% assign deriveryBufferDate = 0 | plus: 0 %}
+    {% assign bufferDate = 1 | plus: 0 %}
     {% assign reloadTime = 10 | plus: 0 %}
   {%- else -%}
     {% assign deriveryBufferDate = 0 | plus: 0 %}
     {% assign bufferDate = 1 | plus: 0 %}
     {% if dateWeekDay == 5 %}
       <script>console.log('金曜日')</script>
-      {% assign reloadTime = 14 | plus: 0 %}
+      {% assign reloadTime = 10 | plus: 0 %}
     {%- else -%}
       <script>console.log('月~木曜日')</script>
       {% assign reloadTime = 10 | plus: 0 %}
@@ -34,19 +35,21 @@
   {% comment %} 10時以降の注文 {% endcomment %}
   {% if dateWeekToday == 6 %}
     <script>console.log('土曜日')</script>
+    {% comment %} 日曜がまだ休業のため月曜発送扱い(据え置き) {% endcomment %}
     {% assign deriveryBufferDate = 2 | plus: 0 %}
     {% assign bufferDate = 3 | plus: 0 %}
+    {% assign reloadTime = 10 | plus: 0 %}
   {%- elsif dateWeekToday == 5 -%}
-    <script>console.log('金曜日')</script>
-    {% comment %} 金曜日の14時以降以前の分岐 {% endcomment %}
+    <script>console.log('金曜日(平日扱い)')</script>
+    {% comment %} 土曜も発送開始のため平日10時以降と同じ扱い(14時カットオフ廃止) {% endcomment %}
     {% if dayTime < 14 %}
       {% assign deriveryBufferDate = 0 | plus: 0 %}
       {% assign bufferDate = 1 | plus: 0 %}
       {% assign reloadTime = 14 | plus: 0 %}
     {%- else -%}
-      {% assign deriveryBufferDate = 3 | plus: 0 %}
-      {% assign bufferDate = 4 | plus: 0 %}
-      {% assign reloadTime = 14 | plus: 0 %}
+    {% assign deriveryBufferDate = 1 | plus: 0 %}
+    {% assign bufferDate = 2 | plus: 0 %}
+    {% assign reloadTime = 10 | plus: 0 %}
     {%- endif -%}
   {%- else -%}
     <script>console.log('日or月~木')</script>
@@ -77,7 +80,7 @@
 {% if dateWeekDay == '6' %}{% assign weekDay = '(土)' %}{%- endif -%}
 {% if displayIndex == 0 %}
 {% unless holidayArray contains deriveryDateDisplay %}
-{% if deriveryDateWeekDay != 6 and deriveryDateWeekDay != 0 %}
+{% if deriveryDateWeekDay != 0 %}
 {{dateDisplayM}}月{{dateDisplayD}}日{{weekDay}}
 {% assign displayIndex = displayIndex | plus: 1 %}
 {% assign firstDay = dateValue %}

@@ -26,7 +26,6 @@
 @import 'component/comp-back-to-list.scss';
 @import 'component/comp-insta-wrap.scss';
 @import 'component/comp-gift-option.scss';
-@import 'component/comp-gift-option-pop.scss';
 @import 'component/comp-article-quote.scss';
 @import 'component/comp-article-form.scss';
 @import 'component/comp-article-related-item.scss';
@@ -73,6 +72,7 @@
 @import 'components/collection/comp-product-list.scss';
 @import 'components/collection/comp-collection-category.scss';
 @import 'components/collection/comp-list-cart-button.scss';
+@import 'components/collection/comp-gift-service-list.scss';
 
 /* 商品詳細 */
 @import 'components/product/comp-product-images.scss';
@@ -87,6 +87,9 @@
 @import 'components/product/comp-product-chart.scss';
 @import 'components/product/comp-subscription-wrap.scss';
 @import 'components/product/comp-fixed-cart-wrap.scss';
+@import 'components/product/comp-gift-option-pop.scss';
+@import 'components/product/comp-bottle-option.scss';
+@import 'components/product/comp-review-wrapper.scss';
 
 
 /* ジャーナル */
@@ -105,6 +108,8 @@
 @import 'components/cart/comp-browse-history.scss';
 @import 'components/cart/comp-submit-loader.scss';
 @import 'components/cart/comp-subscription-modal.scss';
+@import 'components/cart/comp-product-slider.scss';
+
 
 /* 法的ページ */
 @import 'components/law/comp-transaction-contents.scss';
@@ -130,6 +135,7 @@
 /* ########## ページ別レイアウト ########## */
 @import 'page/index.scss'; //トップページ
 @import 'page/collection.scss'; //商品一覧
+@import 'page/category.scss'; //商品一覧
 @import 'page/product.scss'; //商品詳細
 @import 'page/conceptNew.scss'; //商品詳細
 @import 'page/guide.scss'; //ショッピングガイド系

@@ -5,6 +5,22 @@
 
 <section id="headerRolled" class="section-product-list">
 	<div class="section_inner">
+	<div class="product_wrapper">
+		<div class="comp-product-list">
+			<div class="list_ttl_flex">
+				<h2 class="list_ttl">Pickup Items</h2>
+			</div><!-- list_ttl_flex -->
+			<div class="list_contents_flex">
+			{% for collection in collections %}
+				{%- if collection.handle == 'pickup' -%}
+					{% for product in collection.products %}
+						{%- include 'all-item-card' -%}
+					{%- endfor -%}
+				{%- endif -%}
+			{%- endfor -%}
+			</div><!-- list_contents_flex -->
+		</div><!-- comp-product-list -->
+	</div><!-- product_wrapper -->
 		<div class="product_wrapper">
 			<div class="comp-product-list">
 				<div class="list_ttl_flex">

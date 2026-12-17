@@ -199,7 +199,7 @@ $(function() {
     function scrollArrow(target) {
       var scrollSwitch = 0;
       var headerRolled = $('#headerRolled');
-
+      var fixedCartWrap = $('#fixedCartWrap');
 
       function afterScroll(noAnimate) {
         $('header').addClass('rolled');
@@ -236,6 +236,28 @@ $(function() {
         }
       }
 
+      function fCartWrapControll(){
+        var scroll = $(window).scrollTop();
+        var descWrapper = $('#descWrapper').offset().top;
+        var recommendItems = $('#recommendItems').offset().top;
+
+        if(scroll > descWrapper){
+          fixedCartWrap.addClass('display');
+        }else{
+          fixedCartWrap.removeClass('display');
+        }
+
+        if(scroll > recommendItems){
+          fixedCartWrap.addClass('display2');
+        }else{
+          fixedCartWrap.removeClass('display2');
+        }
+
+
+
+
+      }
+
       function init() {
         $('.header_arrow a').on({
           'click': function() {
@@ -263,8 +285,14 @@ $(function() {
                 }
               }
             }
+
+            if (document.getElementById('fixedCartWrap')) {
+              fCartWrapControll();
+            }
+
           },
         });
+
       };
       init();
     }
@@ -600,18 +628,18 @@ $(function() {
 
         thumbBox.find('img').on({
           'dragstart': function(e) {
-            event.preventDefault();
+            /*event.preventDefault();*/
             startDragX = event.pageX;
           },
           'dragend': function(e) {
-            endDragX = event.pageX;
+            /*endDragX = event.pageX;*/
             windowDrag();
           }
         });
 
         thumbBox.find('img').on({
           'touchstart': function(e) {
-            event.preventDefault();
+            /*event.preventDefault();*/
             startTouchX = event.changedTouches[0].pageX;
           },
           'touchmove': function(e) {},
@@ -797,6 +825,57 @@ $(function() {
       subPopDisplay();
     }
 
+    // 商品詳細ページ 追従カートボタン
+    function remoteCartSubmit(){
+      var fixedCartButton = $('#fixedCartButton');
+      var fixedPopButton = $('#fixedPopButton');
+      var optionFix = $('#optionFix');
+      var optionPop = $('#optionPop');
+      var optionPopBg = $('#optionPopBg');
+      var optionPopButton = $('#optionPopButton');
+
+      console.log('optionFix:' + optionFix);
+
+      function init(){
+        fixedCartButton.on({
+          'click': function() {
+            $('#normalBox').find('form').submit();
+          }
+        });
+
+        optionFix.on({
+          'click': function() {
+            console.log('optionFix')
+            $('#normalBox').find('form').submit();
+          }
+        });
+
+        fixedPopButton.on({
+          'click': function() {
+            $('#optionPop').addClass('open');
+          }
+        });
+
+        optionPopButton.on({
+          'click': function() {
+            $('#optionPop').addClass('open');
+          }
+        });
+
+        optionPopBg.on({
+          'click': function() {
+            $('#optionPop').removeClass('open');
+          }
+        });
+      }
+
+      init();
+
+    }
+
+    if (document.getElementById('fixedCartWrap')) {
+      remoteCartSubmit();
+    }
 
 
     //ギフト商品オプション選択欄
@@ -814,6 +893,9 @@ $(function() {
       var tesageCheck;
       var mizuhikiCheck;
       var messageCheck;
+
+      var popNoshiLabel = $('input[name=mizuhiki2]')
+      var popMessageLabel = $('input[name=message2]')
 
       function withMessage() {
         if (tesageCheck == 'tesage' && mizuhikiCheck == 'mizuhiki') {
@@ -887,6 +969,7 @@ $(function() {
 
         muzihikiState.on({
           'click': function() {
+            console.log('muzihikiState');
             optionShifter();
           }
         });
@@ -902,6 +985,21 @@ $(function() {
             optionShifter();
           }
         });
+
+        popNoshiLabel.on({
+          'click': function() {
+            console.log('noshi!');
+            muzihikiState.click();
+          }
+        });
+
+        popMessageLabel.on({
+          'click': function() {
+            console.log('message!');
+            messageState.click();
+          }
+        });
+
       }
 
       init();
@@ -1024,6 +1122,10 @@ $(function() {
 
     if (document.getElementById('categoryList')) {
       indexAnker($('#categoryList'));
+    }
+
+    if (document.getElementById('prodPrice')) {
+      indexAnker($('#prodPrice'));
     }
 
     //FAQページ内の、トグル制御
@@ -1174,6 +1276,10 @@ $(function() {
     }
 
     if (document.getElementById('faqFlex')) {
+      faqToggle($('article'));
+    }
+
+    if (document.getElementById('collection')) {
       faqToggle($('article'));
     }
 
@@ -1830,6 +1936,48 @@ $(function() {
       setContactForm($('#contactWrap'));
     }
 
+
+    function setRelatedItems(target){
+      var nextButtonHTML = '<button type="button" class="comp-slider-caret next-arrow"><svg class="cls-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5.76 10" style="fill:#fff;"><path class="cls-1" d="m4.07,5L.25,8.81c-.08.08-.08.17-.17.25,0,.08-.08.17-.08.25s0,.17.08.25c0,.08.08.17.17.25.17.08.34.17.51.17s.34-.08.51-.17l4.32-4.32c.08-.17.17-.34.17-.51s-.08-.34-.17-.51L1.27.17c-.17-.08-.34-.17-.51-.17S.42.08.25.17s-.17.34-.25.51c0,.17.08.34.17.51l3.9,3.81Z"></path></svg></button>';
+      var prevButtonHTML = '<button type="button" class="comp-slider-caret prev-arrow"><svg class="cls-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5.76 10" style="fill:#fff;"><path class="cls-1" d="m4.07,5L.25,8.81c-.08.08-.08.17-.17.25,0,.08-.08.17-.08.25s0,.17.08.25c0,.08.08.17.17.25.17.08.34.17.51.17s.34-.08.51-.17l4.32-4.32c.08-.17.17-.34.17-.51s-.08-.34-.17-.51L1.27.17c-.17-.08-.34-.17-.51-.17S.42.08.25.17s-.17.34-.25.51c0,.17.08.34.17.51l3.9,3.81Z"></path></svg></button>';
+
+      target.slick({
+        accessibility: true,
+        infinite: true,
+        dots: false,
+        slidesToShow: 3,
+        centerMode: false,
+        autoplay: true,
+        autoplaySpeed: 7000,
+        speed: 400,
+        prevArrow: prevButtonHTML,
+        nextArrow: nextButtonHTML,
+        pauseOnFocus: false,
+        pauseOnHover: false,
+        pauseOnDotsHover: false,
+        responsive: [
+          {
+            breakpoint: 750,
+            settings: {
+              infinite: true,
+              slidesToShow: 2,
+              centerPadding: '0',
+              centerMode: false,
+              autoplay: true,
+            }
+          }
+        ]
+        });
+
+    }
+
+
+    if (document.getElementById('pickupSlider')) {
+      setRelatedItems($('#pickupSlider'));
+    }
+
+
+
   };
 
   preSetScript();
@@ -1867,7 +2015,7 @@ $(function() {
         /*$(this).css('pointer-events', 'none');*/
       });
       if (linkType != '_blank' || linkType == undefined) {
-        if (linkURL != '/cart' || linkURL != '/account/login') {
+        if (linkURL != '/cart' && linkURL != '/account/login') {
           e.preventDefault();
           nextUrl = $(this).attr('href');
           $('header').addClass('rolled');
@@ -1946,6 +2094,9 @@ $(function() {
   $(document).on('pjax:end', function() {
     addPjaxClass();
     /*asyncLoad();*/
+    if (window.Shopify && window.Shopify.analytics) {
+      window.Shopify.analytics.publish('page_viewed', {});
+    }
     $.each($('body').find('a'), function(index) {
       /*$(this).css('pointer-events', 'all');*/
     });

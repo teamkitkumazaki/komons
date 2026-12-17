@@ -15,8 +15,8 @@
       <p>{{ collection.description }}</p>
     </div>
   </div>
-<div id="productList" class="comp-product-block">
-  <ul class="item_wrapper">
+<div id="productList" class="comp-product-list">
+  <div class="list_contents_flex">
   {% paginate collection.products by 20 %}
   {%- assign num = 0 -%}
   {%- for product in collection.products -%}
@@ -25,7 +25,7 @@
   {%- endunless -%}
   {%- endfor -%}
   {% endpaginate %}
-  </ul>
+  </div>
 </div>
 <!-- comp-item-group -->
 
@@ -53,14 +53,16 @@
         <p>{{ collection.metafields.custom_fields["collection_title_ja"] }}を含むギフトセット</p>
       </div>
     </div>
-    <div id="giftProductList" class="comp-gift-product-list">
+    <div id="giftProductList" class="comp-product-list">
+    <div class="list_contents_flex">
       {%- paginate collection.products by 20 -%}
       {%- for product in collection.products -%}
       {% if product.type == "gift" or product_child.type == "mini-gift"  %}
-      {% include 'gift-item-card' %}
+      {% include 'all-item-card' %}
       {% endif %}
       {%- endfor -%}
       {%- endpaginate -%}
+    </div>
     </div>
   </div>
 </section>

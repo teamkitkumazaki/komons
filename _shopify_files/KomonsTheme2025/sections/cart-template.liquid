@@ -79,11 +79,16 @@
               {%- endfor -%}
               {% if bagNum == 0 %}
               <div class="cart_item shopper">
-								<div class="txt_wrap" style="width: 100%;">
+                <div class="img_wrap">
+                  <a href="javascript:void(0);"><img src="https://komons-japan.com/cdn/shop/files/tesage_thumb2.jpg?v=1771225318&width=300"></a>
+                </div>
+								<div class="txt_wrap">
 									<div class="txt_inner">
 										<div class="item_info">
-											<div class="tesage_txt">お渡し用手提げ紙袋</div>
-											<span class="price" cpprice="">110円(税込)</span>
+                      <a class="links" href="javascript:void(0);">
+                        <span class="name"><span class="name">お渡し用手提げ紙袋</span></span><span class="options genre">オプション</span>
+                      </a>
+                      <span class="price" cpprice="">¥110(税込)</span>
 										</div>
 										<div class="controll_wrap">
 											<div class="order_lot">
@@ -93,7 +98,7 @@
 											</div>
 										</div>
 									</div>
-									<div class="amount_price">¥110</div>
+                  <div class="amount_price" style="opacity: 0; pointer-events: none;">¥110</div>
 								</div>
 							</div><!-- cart_item -->
               {%- endif -%}
@@ -105,11 +110,14 @@
         {% unless subProperty > 0 and normalProperty > 0 %}
         {%- if noshiLength == 0 and messageLength == 0 -%}
         <div class="comp-amount-wrap left">
-        {%- else -%}
-        <div class="comp-amount-wrap pc_none">
-        {%- endif -%}
         {% include 'cart-amount-price' %}
         </div><!-- comp-amount-wrap -->
+        {% include 'cart-recommend-items' %}
+        {%- else -%}
+        <div class="comp-amount-wrap pc_none">
+        {% include 'cart-amount-price' %}
+        </div><!-- comp-amount-wrap -->
+        {%- endif -%}
         {%- if noshiLength != 0 or messageLength != 0 -%}
         <div class="comp-option-setting">
           {%- if noshiLength != 0 -%}

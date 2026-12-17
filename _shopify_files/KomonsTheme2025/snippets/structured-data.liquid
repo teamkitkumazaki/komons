@@ -1,0 +1,293 @@
+{%- if request.page_type contains 'index' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Komons (コモンズ)",
+  "url": "{{ shop.url }}",
+  "logo": "https:{{ 'komons_logo.svg' | asset_url }}",
+  "sameAs": [
+    "https://www.instagram.com/komons.jp/",
+    "https://x.com/komons_jp/",
+    "https://www.facebook.com/komons.japan/",
+    "https://www.amazon.co.jp/stores/page/1EBDC512-4108-4DDD-B2CB-522456D91797",
+    "https://prtimes.jp/main/html/searchrlp/company_id/46239",
+    "https://tanp.jp/brands/view/1706",
+    "https://anny.gift/stores/252/",
+    "https://giftee.com/brands/903",
+    "https://flymee.jp/brand-shop/komons/",
+    "https://prtimes.jp/main/html/searchrlp/company_id/46239",
+    "https://info.gbiz.go.jp/hojin/ichiran?hojinBango=4013301040123"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "{{ shop.email }}"
+  }
+}
+</script>
+{%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "ホーム",
+    "item": "{{ shop.url }}"
+  }
+  {%- if request.page_type contains 'collection' and collection.handle -%}
+  ,{
+    "@type": "ListItem",
+    "position": 2,
+    "name": {{ collection.title | json }},
+    "item": "{{ shop.url }}{{ collection.url }}"
+  }
+  {%- elsif request.page_type contains 'product' -%}
+  ,{
+    "@type": "ListItem",
+    "position": 2,
+    "name": {{ product.collections.first.title | default: '商品一覧' | json }},
+    "item": "{{ shop.url }}{{ product.collections.first.url | default: '/collections/all' }}"
+  },{
+    "@type": "ListItem",
+    "position": 3,
+    "name": {{ product.title | json }},
+    "item": "{{ shop.url }}{{ product.url }}"
+  }
+  {%- endif -%}]
+}
+</script>
+
+{%- if request.page_type contains 'product' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": "{{ shop.url }}{{ product.url }}",
+  "image": [
+    "https:{{ product.featured_media | img_url: '1200x' }}"
+  ],
+  "description": {{ product.metafields.custom_fields["product_outline"] | default: product.description | strip_html | json }},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  "additionalProperty": [
+    {%- if product.metafields["custom_fields"]["scent_description"] != blank -%}
+    {
+      "@type": "PropertyValue",
+      "name": "香りの特徴",
+      "value": {{ product.metafields["custom_fields"]["scent_description"] | strip_newlines | json }}
+    },
+    {%- endif -%}
+    {%- if product.metafields["custom_fields"]["scent_detail"] != blank -%}
+    {
+      "@type": "PropertyValue",
+      "name": "香りの構成要素",
+      "value": "{%- for item in product.metafields["custom_fields"]["scent_detail"] -%}{{ item["scent_detail_content"] }}{%- unless forloop.last -%}・{%- endunless -%}{%- endfor -%}"
+    },
+    {%- endif -%}
+    {%- if product.metafields["custom_fields"]["spec_detail"] != blank -%}
+    {%- for item in product.metafields["custom_fields"]["spec_detail"] -%}
+    {
+      "@type": "PropertyValue",
+      "name": {{ item["spec_detai_ttl"] | json }},
+      "value": {{ item["spec_detail_description"] | json }}
+    },
+    {%- endfor -%}
+    {%- endif -%}
+    {
+      "@type": "PropertyValue",
+      "name": "商品概要",
+      "value": {{ product.metafields["custom_fields"]["prod_description"] | json }}
+    }
+  ],
+  "offers": {
+    "@type" : "Offer",
+    "sku": {{ product.selected_or_first_available_variant.sku | default: product.handle | json }},
+    "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+    "price" : "{{ product.price | money_without_currency | remove: ',' }}",
+    "priceCurrency" : "{{ cart.currency.iso_code }}",
+    "priceValidUntil": "{{ 'now' | date: '%Y-12-31' }}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "url" : "{{ shop.url }}{{ product.url }}"
+  }
+}
+</script>
+{%- endif -%}
+
+
+{%- if request.path contains 'faq' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Komons - よくある質問",
+  "mainEntity": [
+    {%- for item in page.metafields["custom_fields"]["faq_contents"] -%}
+    {%- if item["answer"] != blank -%}
+      {
+        "@type": "Question",
+        "name": {{ item["question"] | strip_html | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ item["answer"] | strip_html | json }}
+        }
+      },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents2"] -%}
+    {%- if item["answer"] != blank -%}
+      {
+        "@type": "Question",
+        "name": {{ item["question"] | strip_html | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ item["answer"] | strip_html | json }}
+        }
+      },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents3"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents4"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents5"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents6"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents7"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {%- for item in page.metafields["custom_fields"]["faq_contents8"] -%}
+    {%- if item["answer"] != blank -%}
+    {
+      "@type": "Question",
+      "name": {{ item["question"] | strip_html | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item["answer"] | strip_html | json }}
+      }
+    },
+    {%- endif -%}
+    {%- endfor -%}
+    {
+      "@type": "Question",
+      "name": "問い合わせ方法",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本ウェブサイトのお問い合わせフォームよりお願いいたします。 "
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "問い合わせの営業時間",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "土日祝日を除く平日（月曜から金曜）の10時～17時にご対応させて頂いております。営業時間外にいただいたお問合せは順次お返事を差し上げております。"
+      }
+    }
+  ]
+}
+</script>
+{%- endif -%}
+
+{%- if request.path contains 'shoplist' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "name": "Komons - 店舗一覧",
+  "@graph": [
+    {%- comment -%}
+      Bonify Custom Fields (page.metafields["custom_fields"]["store_info"]) を廃止し、
+      ネイティブのメタオブジェクト(shop_list_region / shop_list_entry)から取得する形式に変更。
+      shop_list_entry には street_address / addressLocality / addressRegion の個別フィールドが無く、
+      住所は address フィールドに結合した1つの文字列として保存されているため、
+      PostalAddress.streetAddress に address の値をそのまま入れています。
+      addressCountry は、地域(shop_list_region)のタイトルが "OVERSEAS" の場合のみ "TW"、
+      それ以外は "JP" としています（旧 area_category == 'taiwan' 相当の判定）。
+    {%- endcomment -%}
+    {%- assign shoplist_ld_regions = page.metafields.custom.shop_list_regions.value -%}
+    {%- assign shoplist_ld_first = true -%}
+    {%- for shoplist_ld_region in shoplist_ld_regions -%}
+      {%- assign shoplist_ld_country = 'JP' -%}
+      {%- if shoplist_ld_region.title.value == 'OVERSEAS' -%}
+        {%- assign shoplist_ld_country = 'TW' -%}
+      {%- endif -%}
+      {%- for item in shoplist_ld_region.entries.value -%}
+        {%- unless shoplist_ld_first -%},{%- endunless -%}
+        {%- assign shoplist_ld_first = false -%}
+        {
+          "@type": "Store",
+          "name": {{ item.name.value | json }},
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": {{ item.address.value | json }},
+            "postalCode": {{ item.postal_code.value | json }},
+            "addressCountry": "{{ shoplist_ld_country }}"
+          },
+          {%- if item.url.value != blank -%}"url": {{ item.url.value | json }},{%- endif -%}
+          "branchOf": {
+            "@type": "Organization",
+            "name": "Komons"
+          }
+        }
+      {%- endfor -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

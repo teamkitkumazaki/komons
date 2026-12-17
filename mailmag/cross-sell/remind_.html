@@ -552,7 +552,7 @@
                       <tr>
                         <td class="w600" width="600">
                           <div class="img_wrap" style="padding: 0; margin: 30px auto 20px;">
-                            <img src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/km_discount_coupon_first.jpg" width="100%">
+                            <img src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/discount_coupon_first.jpg" width="100%"/>
                           </div>
                           <h1 style="margin: 30px 0px 10px; text-align: left; padding: 0px; color: #00381f; font-size: 19px; font-weight: normal; letter-spacing: 0.5px; text-indent: -0.1em;">【残り3日】10%OFFクーポンの有効期限が近づいています。</h1>
                         </td>
@@ -582,11 +582,12 @@
                                       <div class="coupon_wrap" style="margin: 20px 0 20px; padding:30px 20px; background: #f4f4f4;">
                                         <h3 style="font-weight: normal; text-align: center; font-size: 16px; line-height: 1; letter-spacing: 0.8px; color: #00381f; margin: 0 0 25px; font-size: 16px; line-height: 1; letter-spacing: 0.8px;">初回購入者限定全品10%OFFクーポン</h3>
                                         <div class="coupon_code" style="padding: 10px; text-align: center; background: #fff; ">KM1st{{ customer.id }}</div>
+                                        
                                         {% assign now_ts = 'now' | date: '%s' %}
                                         {% assign add_seconds = 3 | times: 24 | times: 60 | times: 60 %}
                                         {% assign expiry_ts = now_ts | plus: add_seconds %}
 
-                                        <p style="font-size: 13px; line-height: 2; letter-spacing: 0.4px; color: #00381f; margin: 25px 0px 0px;">※ご購入金額にかかわらず全商品10%OFFにてご購入頂けます。<br/>※Komons公式オンラインストア購入手続き画面の「クーポンコード欄」に上記コードを入力してご使用ください。<br>※クーポン使用時はこのメールを受け取ったメールアドレスにてご購入ください。<br>※本コードは1回のみご使用いただけます。<br>※上記クーポンの有効期限は{{ expiry_ts | date: '%Y年%m月%d日' }}までとなります。<br>※同じ注文にて他のクーポンとの併用はできません。</p>
+                                        <p style="font-size: 13px; line-height: 2; letter-spacing: 0.4px; color: #00381f; margin: 25px 0px 0px;">※ご購入金額にかかわらず全商品10%OFFにてご購入頂けます。<br/>※Komons公式オンラインストア購入手続き画面の「クーポンコード欄」に上記コードを入力してご使用ください。<br>※クーポン使用時はこのメールを受け取ったメールアドレスにてご購入ください。<br>※本コードは1回のみご使用いただけます。<br>※上記クーポンの有効期限は【{{ expiry_ts | date: '%Y年%m月%d日' }}】までとなります。<br>※同じ注文にて他のクーポンとの併用はできません。</p>
                                       </div>
                                       <div class="link_wrap" style="margin-top: 25px;">
                                           <a href="https://komons-japan.com/products/k0016" style="font-weight: normal; display: block; padding: 15px 0; border:1px solid #00381f; color: #00381f; text-align: center; font-size: 16px; text-decoration: none; border-radius: 0px; font-weight: normal;">オンラインストアへ →</a>

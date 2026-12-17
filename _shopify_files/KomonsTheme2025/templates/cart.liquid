@@ -5,175 +5,141 @@
     {%- assign normalProperty = normalProperty | plus : 1 -%}
   {%- endif -%}
 {%- endfor -%}
-<article id="cart" class="page-cart-new">
-{% section 'cart-template' %}
-{% section 'product-relation' %}
-{% section 'product-history' %}
-<section id="submitLoader" class="comp-submit-loader">
-	<div class="height_adjust"></div>
-	<div class="loader_inner">
-		<span class="loader"></span>
-		<p class="loader_txt">ご注文を処理中です。しばらくお待ちください。</p>
-	</div><!-- loader_inner -->
-</section>
-</article>
 
-<div id="subscriptionModal" class="comp-subscription-modal small">
-	<div id="subscriptionModalBg" class="pop_bg"></div>
-	<div class="subpop_inner">
-		<div class="subpop_contents">
-			<div class="subpop_desc">
-				<p>定期購入商品は、通常購入商品との同梱発送が不可となります。恐れ入りますが、カートの内容を修正の上ご購入ください。</p>
-				<div class="pop_close2">
-					<button id="subscriptionPopButton">閉じる</button>
-				</div>
-			</div>
-		</div>
-	</div><!-- subpop_inner -->
-</div><!-- comp-subscription-modal -->
+{%- assign productId = item.url | split : "?" -%}
 
-{% if subProperty > 0 and normalProperty > 0 %}
-<script type='text/javascript'>
-console.log('subPopDisplay');
-function subPopDisplay(){
-	var subscriptionPopButton = $('#subscriptionPopButton');
-	var subscriptionModal = $('#subscriptionModal');
-	var subscriptionModalBg = $('#subscriptionModalBg');
-
-	function init(){
-		subscriptionPopButton.on({
-			'click': function() {
-				event.preventDefault();
-				subscriptionModal.addClass('open');
-			}
-		});
-		subscriptionModalBg.on({
-			'click': function() {
-				subscriptionModal.removeClass('open');
-			}
-		});
-		setTimeout(function() {
-			subscriptionModal.addClass('open');
-      console.log(subscriptionModal);
-		}, 1000);
-	}
-
-	init();
-
-}
-
-subPopDisplay();
-
-</script>
-
-{%- endif -%}
+{%- assign noshiLength = 0 -%}
+{%- assign messageLength = 0 -%}
+{%- for item in cart.items -%}
+  {%- assign variant_options = item.options_with_values -%}
+  {%- for option in variant_options -%}
+    {% if option.value contains '熨斗' %}
+      {%- assign noshiLength = noshiLength | plus : 1 -%}
+    {%- endif -%}
+    {% if option.value contains 'メッセージ' %}
+      {%- assign messageLength = messageLength | plus : 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
 
 
-<script type='text/javascript'>
+{%- assign miniGiftLength = 0 -%}
+{%- for item in cart.items -%}
+  {% if item.product.type == 'mini-gift' %}
+    {%- assign miniGiftLength = miniGiftLength | plus : 1 -%}
+  {%- endif -%}
+{%- endfor -%}
 
-/* アトリビュート保存用 */
-var cartAttributes = {{ cart | json }};
-var deliveryDateParam = cartAttributes.attributes['配送希望日:'];
-var deriveryTimeParam = cartAttributes.attributes['配送時間帯:'];
-var omotegakiParam = cartAttributes.attributes['熨斗の表書き:'];
-var naireParam = cartAttributes.attributes['熨斗の名入れ:'];
-var messageParam = cartAttributes.attributes['メッセージカードの内容:'];
-var noteParam = cartAttributes.note;
-
-
-/* カートに戻った際にアトリビュートの値を維持 */
-if(omotegakiParam != undefined){
-  $('#noshiType').val(omotegakiParam);
-}
-if(naireParam != undefined){
-  $('#noshiName').val(naireParam);
-}
-if(messageParam != undefined){
-  $('#messeageCard').val(messageParam);
-}
-if(deriveryTimeParam != undefined){
-  $('#deliveryTime').val(deriveryTimeParam);
-}
-if(deliveryDateParam != undefined){
-	$('#deliveryDateBox').val(deliveryDateParam);
-	var dateValue = $('#deliveryDateBox').val();
-	if(dateValue != null || dateValue != undefined){
-		$('#dateInput').val(dateValue);
-	}else{
-		$('#deliveryDateBox').val('0');
-		$('#dateInput').val($('#deliveryDateBox').find('.option2').val());
-	}
-
-}
-if(noteParam != undefined){
-  $('#CartSpecialInstructions').val(noteParam);
-
-}
-
-
-// カートページ 商品数の増減
-function controllProductQuantity(target){
-  var minusButton = [];
-  var plusButton = [];
-  var quantityInput = [];
-  var reloadButton = [];
-  var quantityNum;
-
-  function controllQuantity(num, vector){
-    quantityNum = quantityInput[num].val();
-    if(vector == 1){
-      quantityInput[num].attr('value', Number(quantityNum) + 1);
-      reloadButton[num].click();
-    }else{
-      if(quantityNum != 1){
-        quantityInput[num].attr('value', Number(quantityNum) - 1);
-        reloadButton[num].click();
-      }
-    }
-  }
-
-  function init(){
-    $.each(target.find('.cart_item'), function(index) {
-      minusButton[index] = $(this).find('button.minus');
-      plusButton[index] = $(this).find('button.plus');
-      quantityInput[index] = $(this).find('input[type="number"]');
-      reloadButton[index] = $(this).find('.reload_button');
-      minusButton[index].on({
-        'click': function() {
-          event.preventDefault();
-          controllQuantity(index, -1);
-        }
-      });
-      plusButton[index].on({
-        'click': function() {
-          event.preventDefault();
-          controllQuantity(index, 1);
-        }
-      });
-    });
-
-  }
-
-  init();
-
-}
-
-if (document.getElementById('cartItem')) {
-  controllProductQuantity($('#cartItem'));
-}
-
-function setHistoryBackLink(){
-  var ref = document.referrer;
-  if ( ref.match(/collections/)) {
-
-  }else if(ref.match(/products/)){
-
-  }else{
-    $('#backLink').attr('href', '/');
-  }
-}
-
-setHistoryBackLink();
-
-
-</script>
+<form id="cartSubmit" action="{{ routes.cart_url }}" method="post" novalidate class="cart" miniGiftLength="{{ miniGiftLength }}">
+  {%- if noshiLength == 0 -%}
+    <input type="hidden" name="attributes[熨斗の種類:]" value="">
+    <input type="hidden" name="attributes[熨斗の表書き:]"   value="">
+    <input type="hidden" name="attributes[熨斗の名入れ:]" value="">
+  {%- endif -%}
+  {%- if messageLength == 0 -%}
+    <textarea type="text" name="attributes[メッセージカードの内容:]" style="display:none;"></textarea>
+  {%- endif -%}
+  <section class="section-cart">
+    <div class="section_inner_new">
+      <div class="comp-admin-title">
+        <hgroup>
+          <h1 class="page_ttl">ショッピングカート</h1>
+          <span class="page_subttl">Shopping Cart</span>
+        </hgroup>
+        <div class="page_bread">
+          <div class="link_wrap">
+            <a id="backLink" href="javascript:history.back();">買い物を続ける</a>
+          </div>
+        </div>
+      </div><!-- comp-admin-title -->
+      <!-- <div class="section-banner">
+        <div class="section_inner_new">
+          <a target="_blank" href="https://journal.komons-japan.com/archives/1263" class="img_wrap">
+            <img class="img_pc" src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/cart_banner_pc.jpg?v=1651196419">
+            <img class="img_sp" src="https://cdn.shopify.com/s/files/1/0536/9544/7234/files/cart_banner_sp_4857754a-2681-486a-ae5d-2646b909b13f.jpg?v=1651196419">
+          </a>
+        </div>
+      </div> -->
+      {% if cart.item_count != 0 %}
+      <div class="cart_flex">
+        <div class="item_wrap">
+          <div class="comp-cart-item-list">
+            <div class="cart_head">
+              <span class="product head">商品</span>
+              <span class="lot head">数量</span>
+              <span class="amount head">合計</span>
+            </div>
+            <div id="cartItem" class="item_list">
+              {%- assign bagNum = 0 | plus : 0 -%}
+              {%- for item in cart.items -%}
+                {% include 'cart-item-card' %}
+                {% if item.url contains 'ks004' %}
+  							{%- assign bagNum = bagNum | plus : 1 -%}
+  							{%- endif -%}
+              {%- endfor -%}
+              {% if bagNum == 0 %}
+              <div class="cart_item shopper">
+                <div class="img_wrap">
+                  <a href="javascript:void(0);"><img src="https://komons-japan.com/cdn/shop/files/tesage_thumb2.jpg?v=1771225318&width=300"></a>
+                </div>
+								<div class="txt_wrap">
+									<div class="txt_inner">
+										<div class="item_info">
+                      <a class="links" href="javascript:void(0);">
+                        <span class="name"><span class="name">お渡し用手提げ紙袋</span></span><span class="options genre">オプション</span>
+                      </a>
+											<span class="price" cpprice="">110円(税込)</span>
+										</div>
+										<div class="controll_wrap">
+											<div class="order_lot">
+												<a href="javascript:void(0);" class="order_button minus pjax" style="pointer-events:none;"><span></span></a>
+												<div class="indicator">0</div>
+												<a href="https://komons-japan.com/cart/add?id=50279837171991&quantity=1" class="order_button plus pjax"><span></span></a>
+											</div>
+										</div>
+									</div>
+									<div class="amount_price">¥110</div>
+								</div>
+							</div><!-- cart_item -->
+              {%- endif -%}
+        		</div>
+            {% if miniGiftLength > 0 %}
+              <p class="minigift_added_txt">※ミニギフト商品にはお渡し用手提げビニール袋をセットでお付けしています。</p>
+            {%- endif -%}
+        	</div><!-- comp-cart-item-list-->
+        {% unless subProperty > 0 and normalProperty > 0 %}
+        {%- if noshiLength == 0 and messageLength == 0 -%}
+        <div class="comp-amount-wrap left">
+        {%- else -%}
+        <div class="comp-amount-wrap pc_none">
+        {%- endif -%}
+        {% include 'cart-amount-price' %}
+        </div><!-- comp-amount-wrap -->
+        {%- if noshiLength != 0 or messageLength != 0 -%}
+        <div class="comp-option-setting">
+          {%- if noshiLength != 0 -%}
+          {% include 'cart-noshi-setting' %}
+          {%- endif -%}
+          {%- if messageLength != 0 -%}
+          {% include 'cart-message-setting' %}
+          {%- endif -%}
+        </div><!-- comp-option-setting -->
+        {%- endif -%}
+        {%- endunless -%}
+      </div><!-- item_wrap -->
+      {%- if noshiLength == 0 and messageLength == 0 -%}
+      <div class="comp-side-wrap bg">
+      {%- else -%}
+      <div class="comp-side-wrap">
+      {%- endif -%}
+        {% include 'cart-side-wrap' %}
+      </div><!-- comp-side-wrap -->
+      </div><!-- cart_flex -->
+      {%- else -%}
+      <div class="no_entry">
+      <p>カート内に商品はありません</p>
+      </div>
+      {% endif %}
+    </div><!-- section_inner_new -->
+  </section>
+  </form>

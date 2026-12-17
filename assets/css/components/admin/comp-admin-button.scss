@@ -76,4 +76,16 @@
       }
     }
   }
+  .note{
+    margin-top: 15px;
+    font-size: 1.1rem;
+    line-height: 1.76;
+    color: inherit;
+    text-align: center;
+    @media screen and (min-width: 720px){
+      margin-top: 20px;
+      font-size: 1.3rem;
+      line-height: 1.76;
+    }
+  }
 }

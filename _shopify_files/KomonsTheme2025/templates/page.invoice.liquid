@@ -1,0 +1,148 @@
+<article id="invoice" class="page-admin-login" style="min-height: unset;">
+		<section class="section-login">
+			<div class="section_inner_new">
+				<div class="admin_wrapper">
+					<div class="comp-admin-title">
+						<hgroup>
+							<h1 class="page_ttl en">領収書の発行</h1>
+							<span class="page_subttl ja">宛名を指定して領収書を発行してください</span>
+						</hgroup>
+					</div>
+					<div class="form_width">
+						<div class="comp-admin-form">
+							<div id="loginWrap" class="form_item">
+								<label>領収書の宛名</label>
+								<div class="form_wrap">
+									<input type="text" name="name" id="invoiceName" class="admin" placeholder="熊崎 慎之介" value="熊崎 慎之介">
+								</div>
+							</div>
+						</div><!-- comp-admin-form -->
+						<input type="hidden" name="ordernum" class="admin" value="Km27739">
+						<input type="hidden" name="price" class="admin" value="5,500">
+						<input type="hidden" name="date" class="admin" value="2025年1月9日">
+						<div class="comp-admin-button">
+							<button id="submitButton" target="_blank" type="submit" class="back_button"><span>領収書を発行する</span></button>
+							<div class="note">※領収証の発行には30秒ほど時間がかかる場合があります。</div>
+						</div>
+					</div><!-- form_width -->
+					<!-- https://script.google.com/macros/s/AKfycbymb0yM5rS1pCsR4PZ_IHQ_2muBIWkU1sOIXCHg8tE_jHLmx09Y-PUIsVA4d8ORDfPByA/exec?order_number={{ ordernum }}&total_price={{ price }}&name={{ name }}&date={{ date }} -->
+				</div><!-- admin_wrapper -->
+			</div><!-- section_inner_new -->
+		</section>
+	</article>
+
+
+    <script>
+
+
+document.addEventListener('DOMContentLoaded', function() {
+
+// 1. 現在のページのURLからパラメータを解析
+const urlParams = new URLSearchParams(window.location.search);
+
+const pName = urlParams.get('name');
+const pOrderNumber = urlParams.get('order_number');
+const pTotalPrice = urlParams.get('total_price');
+const pDate = urlParams.get('date');
+
+// 2. 各input要素への代入処理（中略）
+if (pName) {
+	const invoiceNameInput = document.getElementById('invoiceName');
+	if (invoiceNameInput) { invoiceNameInput.value = pName; invoiceNameInput.placeholder = pName; }
+}
+if (pOrderNumber) {
+	const orderNumInput = document.querySelector('input[name="ordernum"]');
+	if (orderNumInput) orderNumInput.value = pOrderNumber;
+}
+if (pTotalPrice) {
+	const priceInput = document.querySelector('input[name="price"]');
+	if (priceInput) priceInput.value = pTotalPrice;
+}
+if (pDate) {
+	const dateInput = document.querySelector('input[name="date"]');
+	if (dateInput) dateInput.value = pDate;
+}
+
+// ========================================================
+// ★【追加】値をinputに入れた後、URLのパラメータだけを消し去る
+// ========================================================
+if (window.history.replaceState) {
+	// 現在の「パス（ドメイン以下のURL）」だけを取得し、パラメータを無視してURLバーを上書き
+	const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+	window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
+}
+
+  const submitButton = document.getElementById('submitButton');
+
+  if (submitButton) {
+    submitButton.addEventListener('click', async function(e) {
+      e.preventDefault();
+
+      // ボタンの連打防止＆ローディング表示
+      submitButton.disabled = true;
+      const originalText = submitButton.innerText;
+      submitButton.innerText = '領収書を生成中...';
+
+      // 1. 各要素から値を取得
+      const invoiceName = document.getElementById('invoiceName').value;
+      const orderNum = document.querySelector('input[name="ordernum"]').value;
+      const rawPrice = document.querySelector('input[name="price"]').value;
+      const dateStr = document.querySelector('input[name="date"]').value;
+
+      // 2. 数値データからカンマを除去
+      const totalPrice = rawPrice.replace(/[^0-9]/g, '');
+
+      // 3. URLパラメータの組み立て
+      const baseUrl = "https://script.google.com/macros/s/AKfycbyHJZgUhiLpnKILIDW0rgtl9Zrm6K7LYIvUYQlhnyl5yLPWN6dnReyeZim3OrzeSx8EBg/exec";
+      const params = new URLSearchParams({
+        'order_number': orderNum,
+        'total_price': totalPrice,
+        'name': invoiceName,
+        'date': dateStr
+      });
+
+      const finalUrl = baseUrl + "?" + params.toString();
+
+      try {
+        // 4. Ajax（Fetch）で裏側からGASを叩く
+        const response = await fetch(finalUrl);
+
+        if (!response.ok) throw new Error('PDFの生成に失敗しました。');
+
+        // GASから返ってきたJSONを受け取る
+        const json = await response.json();
+
+        if (json.status === 'success') {
+          // Base64データをBlobに変換してダウンロードを実行
+          const byteCharacters = atob(json.base64);
+          const byteNumbers = new Array(byteCharacters.length);
+          for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+          const byteArray = new Uint8Array(byteNumbers);
+          const blob = new Blob([byteArray], { type: 'application/pdf' });
+
+          // 擬似リンクを作って自動クリック（画面遷移なしのダウンロード）
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = json.filename;
+          link.click();
+
+          URL.revokeObjectURL(link.href); // メモリ解放
+        } else {
+          alert('エラー: ' + json.message);
+        }
+
+      } catch (error) {
+        console.error(error);
+        alert('システムエラーが発生しました。時間をおいて再度お試しください。');
+      } finally {
+        // ボタンの状態を元に戻す
+        submitButton.disabled = false;
+        submitButton.innerText = originalText;
+      }
+    });
+  }
+});
+
+</script>

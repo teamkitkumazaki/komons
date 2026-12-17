@@ -1,6 +1,10 @@
 .page-collection{
+	.section-pickup-gift{
+		padding: 60px 0 40px;
+		border-bottom: 1px solid #d8d8d8;
+	}
 	.section-product-list{
-		padding: 80px 0 50px;
+		padding: 60px 0 40px;
 		.collection_flex{
 			.collection_category{
 				margin-bottom: 30px;
@@ -53,6 +57,20 @@
 			}
 		}
 	}
+	.section-gift-service{
+		padding: 60px 0;
+		border-top: 1px solid #d8d8d8;
+		.comp-admin-title{
+			margin-bottom: 40px;
+		}
+	}
+	.section-gift-faq{
+		padding: 60px 0;
+		border-top: 1px solid #d8d8d8;
+		.comp-admin-title{
+			margin-bottom: 40px;
+		}
+	}
 	.section-links-product{
 		margin-bottom: 80px;
 	}
@@ -63,6 +81,10 @@
 
 @media screen and (min-width: 980px){
 	.page-collection{
+		.section-pickup-gift{
+			padding: 120px 0 80px;
+			border-bottom: 1px solid #d8d8d8;
+		}
 		.section-product-list{
 			padding: 120px 0 160px;
 			.collection_flex{
@@ -103,6 +125,31 @@
 				.collection_list{
 					width: 68%;
 				}
+			}
+		}
+		.section-gift-service{
+			padding: 120px 0;
+			border-top: 1px solid #d8d8d8;
+			.comp-admin-title{
+				margin-bottom: 80px;
+			}
+			.comp-gift-service-list{
+				max-width: 100%;
+				margin: 0 auto;
+			}
+			.comp-box-button .button{
+				padding: 20px 40px;
+			}
+		}
+		.section-gift-faq{
+			padding: 120px 0 120px;
+			border-top: 1px solid #d8d8d8;
+			.comp-admin-title{
+				margin-bottom: 80px;
+			}
+			.comp-faq-contents{
+				max-width: 80%;
+				margin: 0 auto;
 			}
 		}
 		.section-links-product{

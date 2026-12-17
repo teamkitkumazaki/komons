@@ -3,6 +3,11 @@
 <div id="handle-{{ product.handle }}" class="list_item" collection="{{ collection.handle }}" {% if canonical_url contains 'page=' %}style="display: none;"{% endif %} canonical_url="{{ canonical_url }}" paginate="{{ pagenate[1] }}">
   <a href="{{ product.url }}">
     <span class="img_wrap">
+      {%- if request.page_type contains 'collection' -%}
+      {% if product.metafields["custom_fields"]["product_flag_tag"] != blank %}
+      <span class="product_tag">{{ product.metafields["custom_fields"]["product_flag_tag"] }}</span>
+      {% endif %}
+      {% endif %}
       <img loading="lazy" src="{{ product.media[0] | image_url: width: 533 }}" srcset="{{ product.media[0] | image_url: width: 533 }} 1440w, {{ product.media[0] | image_url: width: 360 }} 768w, {{ product.media[0] | image_url: width: 533 }} 2048w" alt="{{ product.metafields.custom_fields["prod_display_name"] | strip_html }}">
     </span>
     <span class="txt_wrap">

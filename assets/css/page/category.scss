@@ -1,0 +1,22 @@
+.page-item-group-list {
+	.section-basic-item {
+		padding: 120px 0 50px;
+	}
+
+	.section-set-product {
+		padding: 50px 0 20px;
+		border-top: 1px solid #d8d8d8;
+	}
+}
+@media screen and (min-width: 980px) {
+	.page-item-group-list {
+		.section-basic-item {
+			padding: 180px 0 160px;
+		}
+
+		.section-set-product {
+			padding: 120px 0;
+			border-top: 1px solid #d8d8d8;
+		}
+	}
+}

@@ -45,10 +45,12 @@
         {% include 'product-variation-select' %}
         {% include 'product-gift-options' %}
         {% include 'product-cart-wrap-sub' %}
-        {% include 'product-brand-introduction' %}
-        {% include 'product-detail-desc' %}
-        {% include 'product-scent-detail' %}
-        {% include 'product-detail-toggle' %}
+        <div id="descWrapper" class="produc_desc_wrapper">
+          {% include 'product-brand-introduction' %}
+          {% include 'product-detail-desc' %}
+          {% include 'product-scent-detail' %}
+          {% include 'product-detail-toggle' %}
+        </div>
       </div><!-- detail_wrap -->
     </div><!-- flex_wrap -->
   </div><!-- section_wide -->

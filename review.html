@@ -88,20 +88,25 @@
 		</div><!-- header_inner -->
 	</header>
 	<article id="review" class="page-review">
-  <section class="section-review">
+  	<section class="section-review">
     <div class="section_inner">
       <div class="title_wrap">
         <h1 class="title">ご意見をお聞かせください。</h1>
         <h2 class="lead_txt"><span>この度はKomonsをご購入いただき、ありがとうございました。</span><span>今後の商品・サービス向上のため、以下にご協力ください。</span></h2>
       </div><!-- title_wrap -->
       <div id="formWrap" class="comp-review-question">
-        <input id="pointInput" type="text" name="point" style="display: none;" value="5">
         <div class="review_item b_none">
           <div class="question_ttl">
             <span class="num">1</span>
             <h3 class="text">お客様のプロフィールを教えてください</h3>
           </div>
           <div class="form_wrap">
+						<div class="radio_wrap">
+							<span class="title">▼お名前(ニックネーム可)</span>
+							<div class="form_wrap">
+								<input type="text" name="username" placeholder="">
+							</div>
+						</div>
             <div class="radio_wrap">
               <span class="title">▼性別</span>
               <label class="radio_item">
@@ -280,9 +285,31 @@
             </div>
 					</div>
 				</div><!-- review_item -->
+				<div class="review_item">
+					<div class="question_ttl">
+						<span class="num">4</span>
+						<h3 class="text">Komonsの商品に点数を付けてください(10点満点)</h3>
+					</div>
+					<div class="form_wrap">
+						<select id="pointInput" name="point">
+							<option value="">選択してください</option>
+							<option value="0">0点</option>
+							<option value="1">1点</option>
+							<option value="2">2点</option>
+							<option value="3">3点</option>
+							<option value="4">4点</option>
+							<option value="5">5点</option>
+							<option value="6">6点</option>
+							<option value="7">7点</option>
+							<option value="8">8点</option>
+							<option value="9">9点</option>
+							<option value="10">10点</option>
+						</select>
+					</div>
+				</div><!-- review_item -->
         <div class="review_item">
           <div class="question_ttl">
-            <span class="num">4</span>
+            <span class="num">5</span>
             <h3 class="text">コモンズの商品・サービスについて、良かった点/改善すべき点などあれば教えてください。(任意回答)</h3>
           </div>
           <div class="form_wrap">
@@ -291,7 +318,7 @@
         </div><!-- review_item -->
         <div class="review_item">
           <div class="question_ttl">
-            <span class="num">4</span>
+            <span class="num">6</span>
             <h3 class="text">コモンズに「こんな商品があったら買いたい！」といったリクエストがあれば教えてください。(任意回答)</h3>
           </div>
           <div class="form_wrap">
@@ -300,7 +327,7 @@
         </div><!-- review_item -->
         <div class="review_item b_none">
           <div class="question_ttl">
-            <span class="num">5</span>
+            <span class="num">7</span>
             <h3 class="text">メールアドレス(任意回答)</h3>
           </div>
           <div class="form_wrap">
@@ -321,7 +348,7 @@
       </div><!-- comp-review-question -->
     </div><!-- section_inner -->
   </section>
-</article>
+	</article>
 	<div class="comp-sns-wrap">
 		<div class="wrapper_inner">
 			<div class="sns_item">
